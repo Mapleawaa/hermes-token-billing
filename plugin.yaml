@@ -1,0 +1,54 @@
+name: token-billing
+version: 1.0.0
+api_version: 1
+description: Per-turn token usage and cost footer, peak/off-peak pricing, daily and monthly rollups for Hermes Agent
+author: Maple
+license: MIT
+homepage: https://github.com/Mapleawaa/My-Hermes-Agent-Plugins
+tags: [billing, tokens, cost, observability, dashscope]
+provides_hooks:
+  - pre_llm_call
+  - post_api_request
+  - post_auxiliary_call
+  - transform_llm_output
+  - on_session_end
+  - on_session_finalize
+provides_tools:
+  - billing_report
+provides_middleware:
+  - llm_request
+config_schema:
+  enabled:
+    type: bool
+    default: true
+    label: 启用插件
+    description: 关闭后不再记录用量、不追加 footer、不生成统计报告。
+  currency:
+    type: str
+    default: CNY
+    label: 结算币种
+    description: 仅用于展示与符号选择，默认人民币。
+  footer:
+    type: dict
+    label: Footer 配置
+    description: >-
+      JSON 对象。键：enabled / language(zh|en) / style(compact|detailed) / separator /
+      show_cache / show_tier / show_cumulative_today / template。
+  pricing:
+    type: dict
+    label: 价格与时段
+    description: >-
+      JSON 对象。键：timezone / off_peak_start / off_peak_end / tier_labels /
+      default_model / models（每个模型含 peak 与 off_peak 两档的 input、cache_read、output）。
+  tracking:
+    type: dict
+    label: 统计选项
+    description: >-
+      JSON 对象。键：include_auxiliary / dedupe_by_request_id /
+      session_summary_in_footer / strip_footer_from_history。
+  scheduler:
+    type: dict
+    label: 定时统计
+    description: >-
+      JSON 对象。键：enabled / daily_time(00:00) / monthly_time(23:59) / catch_up /
+      keep_days。

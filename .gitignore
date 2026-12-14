@@ -1,0 +1,17 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local test / smoke data
+.tmpdata*/
+tmp/
+*.db
+*.db-wal
+*.db-shm
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
