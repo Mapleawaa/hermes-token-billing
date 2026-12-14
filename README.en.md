@@ -271,7 +271,7 @@ token-billing/
 └── scripts/            # smoke_test.py manual end-to-end check
 ```
 
-The other plugin in this repository is [`mimo-tts/`](../mimo-tts/README.en.md) (free Xiaomi speech synthesis); the two are independent and can be enabled together.
+The companion plugin is [`mimo-tts/`](https://github.com/Mapleawaa/hermes-mimo-tts/blob/main/README.en.md) (free Xiaomi speech synthesis); the two are independent and can be enabled together.
 
 ## Documentation
 
@@ -286,3 +286,14 @@ The other plugin in this repository is [`mimo-tts/`](../mimo-tts/README.en.md) (
 
 Released under the MIT license. Use, modify and redistribute freely; keep the copyright and license notice.
 
+
+## Standalone installation
+
+Back up any existing installation before cloning. Keep configuration and runtime data outside the checkout.
+
+~~~sh
+git clone https://github.com/Mapleawaa/hermes-token-billing.git ~/.hermes/plugins/token-billing
+hermes plugins enable token-billing
+~~~
+
+Restart Hermes after enabling the plugin.
